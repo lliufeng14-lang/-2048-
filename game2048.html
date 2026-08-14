@@ -7,7 +7,7 @@
 <title>2048 🦐</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { height: 100%; }
+  html { height: 100%; overflow-x: hidden; }
   body {
     min-height: 100%;
     font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
@@ -520,6 +520,28 @@
     .pk-code { font-size: 24px; letter-spacing: 4px; }
     .mode-btn .big { font-size: 14px; }
   }
+
+/* ===== 移动端适配修复 (2026-08-15) ===== */
+@media (max-width: 480px) {
+  body::before, body::after { display: none; }
+  .container { padding-left: 0; padding-right: 0; }
+}
+@media (max-width: 420px) {
+  header { flex-wrap: wrap; gap: 8px; }
+  .top-right { gap: 6px; }
+  .scores { gap: 6px; }
+  .score-box { min-width: 0; padding: 4px 7px; font-size: 12px; }
+  .sound { width: 32px; height: 32px; font-size: 14px; }
+  .btn-row { flex-wrap: wrap; gap: 6px; }
+  .btn-row button { flex: 1 1 30%; min-width: 0; padding: 10px 4px; font-size: 13px; letter-spacing: 1px; }
+  .stats { gap: 6px; }
+  .progress-box { min-width: 0; }
+}
+@media (max-width: 360px) {
+  .btn-row button { flex: 1 1 100%; padding: 8px 4px; }
+  .score-box { padding: 3px 6px; font-size: 11px; }
+}
+
 </style>
 </head>
 <body>
